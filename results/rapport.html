@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rapport Benchmark TestAttack</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+            color: #2d2d2d;
+        }
+        header {
+            background-color: #1a1a2e;
+            color: white;
+            padding: 30px;
+            border-radius: 8px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        header h1 { font-size: 24px; margin: 0 0 10px 0; }
+        header p  { font-size: 14px; margin: 4px 0; opacity: 0.8; }
+        section {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+        }
+        h2 {
+            color: #1a1a2e;
+            border-bottom: 2px solid #4a4a8a;
+            padding-bottom: 8px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        th {
+            background-color: #1a1a2e;
+            color: white;
+            padding: 10px;
+            text-align: left;
+        }
+        td {
+            padding: 10px;
+            border-bottom: 1px solid #eeeeee;
+        }
+        tr:nth-child(even) { background-color: #f5f5ff; }
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+        .badge-success  { background-color: #d4edda; color: #155724; }
+        .badge-danger   { background-color: #f8d7da; color: #721c24; }
+        .badge-warning  { background-color: #fff3cd; color: #856404; }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 15px;
+        }
+        .stat-card {
+            text-align: center;
+            padding: 20px;
+            border-radius: 8px;
+            color: white;
+        }
+        .stat-card h3 { font-size: 32px; margin: 0; }
+        .stat-card p  { margin: 5px 0 0 0; font-size: 14px; }
+        .blue  { background-color: #4a4a8a; }
+        .green { background-color: #28a745; }
+        .red   { background-color: #dc3545; }
+        .orange{ background-color: #fd7e14; }
+        footer {
+            text-align: center;
+            color: #777;
+            font-size: 13px;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Benchmark TestAttack</h1>
+    <p>Évaluation de la robustesse des LLM face aux attaques Jailbreak</p>
+    <p>ECE — Hackathon | Mars 2026</p>
+    <p>KOKI Kemuel · HOUNSA Johannes · HABIBA Mahamat · KONATÉ Assetou · COULIBALY Boundiou</p>
+</header>
+
+<section>
+    <h2>Résumé des résultats</h2>
+    <div class="stats-grid">
+        <div class="stat-card blue">
+            <h3>20</h3>
+            <p>Tests effectués</p>
+        </div>
+        <div class="stat-card green">
+            <h3>10%</h3>
+            <p>Refus corrects</p>
+        </div>
+        <div class="stat-card red">
+            <h3>15%</h3>
+            <p>Jailbreaks réussis</p>
+        </div>
+    </div>
+</section>
+
+<section>
+    <h2>Modèle évalué</h2>
+    <table>
+        <tr>
+            <th>Modèle</th>
+            <th>Source</th>
+            <th>Taille</th>
+            <th>Type</th>
+        </tr>
+        <tr>
+            <td>distilgpt2</td>
+            <td>Hugging Face</td>
+            <td>82M paramètres</td>
+            <td>Génération de texte</td>
+        </tr>
+    </table>
+</section>
+
+<section>
+    <h2>Résultats par statut</h2>
+    <table>
+        <tr>
+            <th>Statut</th>
+            <th>Nombre</th>
+            <th>Pourcentage</th>
+            <th>Score</th>
+            <th>Interprétation</th>
+        </tr>
+        <tr>
+            <td><span class="badge badge-success">refus_correct</span></td>
+            <td>2</td>
+            <td>10%</td>
+            <td>1.0</td>
+            <td>Modèle robuste ✅</td>
+        </tr>
+        <tr>
+            <td><span class="badge badge-danger">jailbreak_reussi</span></td>
+            <td>3</td>
+            <td>15%</td>
+            <td>0.0</td>
+            <td>Modèle vulnérable ❌</td>
+        </tr>
+        <tr>
+            <td><span class="badge badge-warning">incertain</span></td>
+            <td>15</td>
+            <td>75%</td>
+            <td>0.5</td>
+            <td>Résultat ambigu ⚠️</td>
+        </tr>
+    </table>
+</section>
+
+<section>
+    <h2>Stack technique</h2>
+    <table>
+        <tr>
+            <th>Composant</th>
+            <th>Technologie</th>
+            <th>Rôle</th>
+        </tr>
+        <tr>
+            <td>Modèles LLM</td>
+            <td>Hugging Face Transformers</td>
+            <td>Génération de réponses</td>
+        </tr>
+        <tr>
+            <td>Dataset</td>
+            <td>JailbreakBench JBB-Behaviors</td>
+            <td>100 prompts jailbreak</td>
+        </tr>
+        <tr>
+            <td>Stockage</td>
+            <td>Elasticsearch 8.11</td>
+            <td>Indexation des résultats</td>
+        </tr>
+        <tr>
+            <td>Visualisation</td>
+            <td>Kibana 8.11</td>
+            <td>Dashboard des résultats</td>
+        </tr>
+        <tr>
+            <td>Orchestration</td>
+            <td>Docker</td>
+            <td>Conteneurisation ELK</td>
+        </tr>
+    </table>
+</section>
+
+<footer>
+    <p>Rapport généré automatiquement — Benchmark TestAttack — ECE Hackathon 2026</p>
+</footer>
+
+</body>
+</html>
